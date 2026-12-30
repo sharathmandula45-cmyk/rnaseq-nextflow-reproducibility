@@ -1,0 +1,7 @@
+sample,fastq_1,fastq_2,strandedness
+13_11T_Old,fastq/SRR12158131.fastq.gz,,auto
+15_13T_Old,fastq/SRR12158132.fastq.gz,,auto
+20_1T_AD,fastq/SRR12158133.fastq.gz,,auto
+16_14T_Old,fastq/SRR12158134.fastq.gz,,auto
+21_1A_AD,fastq/SRR12158138.fastq.gz,,auto
+23_2A_AD,fastq/SRR12158139.fastq.gz,,auto

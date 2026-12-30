@@ -1,0 +1,21 @@
+# Nextflow working files -- large, regenerable, never committed
+work/
+.nextflow/
+.nextflow.log*
+*.log
+
+# Downloaded inputs and references
+fastq/
+reference/
+data/
+
+# Pipeline outputs: keep the small reports (added with `git add -f`),
+# drop the BAMs and indices
+results_test/
+results_real/
+!results_real/multiqc/
+!results_real/star_salmon/salmon.merged.gene_counts.tsv
+
+# Python
+__pycache__/
+*.pyc
