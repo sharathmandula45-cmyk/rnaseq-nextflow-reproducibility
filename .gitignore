@@ -9,12 +9,23 @@ fastq/
 reference/
 data/
 
-# Pipeline outputs: keep the small reports (added with `git add -f`),
-# drop the BAMs and indices
+# Pipeline outputs: keep the small summaries, drop the BAMs and indices.
+# git cannot look inside an excluded directory, so each level on the path to a
+# kept file has to be re-included explicitly before its contents are excluded.
 results_test/
-results_real/
-!results_real/multiqc/
+results_real/*
+!results_real/star_salmon/
+results_real/star_salmon/*
 !results_real/star_salmon/salmon.merged.gene_counts.tsv
+!results_real/star_salmon/salmon.merged.gene_tpm.tsv
+!results_real/multiqc/
+results_real/multiqc/*
+!results_real/multiqc/star_salmon/
+results_real/multiqc/star_salmon/*
+!results_real/multiqc/star_salmon/multiqc_report.html
+!results_real/pipeline_info/
+results_real/pipeline_info/*
+!results_real/pipeline_info/*.yml
 
 # Python
 __pycache__/

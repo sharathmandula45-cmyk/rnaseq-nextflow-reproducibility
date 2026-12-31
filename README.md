@@ -23,6 +23,65 @@ project assumed the counts were right. This one checks.
 | Platform | Ubuntu 26.04 on WSL2, 12 cores, **7 GB RAM** |
 | Samples | 6 (3 Alzheimer's, 3 aged control), single-end 74 bp |
 
+## The answer: yes, with a caveat about low-expressed genes
+
+The run finished in **1 h 51 m** on the laptop — 199 tasks, no failures. Counts
+from 533 chr22 genes present in both matrices were compared per sample, as CPM
+within the chr22 gene set:
+
+| Sample | Group | Genes | Pearson (log2 CPM) | Spearman (CPM) |
+|---|---|---|---|---|
+| 13_11T_Old | control | 392 | 0.809 | 0.880 |
+| 15_13T_Old | control | 380 | 0.803 | 0.868 |
+| 16_14T_Old | control | 393 | **0.854** | **0.906** |
+| 20_1T_AD | Alzheimer's | 387 | 0.812 | 0.884 |
+| 21_1A_AD | Alzheimer's | 386 | 0.810 | 0.878 |
+| 23_2A_AD | Alzheimer's | 388 | 0.802 | 0.873 |
+| **mean** | | | **0.815** | **0.880** |
+
+![My counts vs the published counts](comparison/counts_concordance.png)
+
+**Where they agree.** Above roughly 8 log2 CPM the points sit on the identity
+line in every sample. For the genes that carry a differential-expression
+analysis, an independent pipeline run from raw reads reproduces the published
+numbers.
+
+**Where they diverge, and why.** The fan of points *above* the line at low
+published expression is the whole story of the caveat, and it has two causes
+that are both mine, not the authors':
+
+1. **2M reads per sample instead of ~15M.** A gene the authors saw with 20
+   reads is seen here with two or three. At that depth the count is dominated
+   by sampling noise, and the log2 ratio blows up.
+2. **CPM computed over 533 genes, not ~20,000.** Both matrices are normalised
+   within the chr22 subset, but my library consists only of reads that mapped
+   to chr22 while theirs is a chr22 slice of a whole-genome library. The
+   denominators are not the same quantity, so a constant offset is expected in
+   the sparse tail.
+
+Neither is evidence that the published counts are wrong. The honest conclusion
+is narrower than the headline: **the pipeline reproduces published expression
+for well-expressed genes, and the deliberate shortcuts taken to fit a laptop
+are exactly what breaks the comparison at the low end.**
+
+**STAR unique mapping rate: 10.3–13.7%.** That looks alarming until you
+remember the reference is one chromosome. chr22 is 1.6% of the genome, so the
+other ~87% of reads come from elsewhere and correctly fail to align. The rate
+is a property of the reference choice, not of the data or the pipeline.
+
+### What is in the repository
+
+| File | What it is |
+|---|---|
+| `results_real/star_salmon/salmon.merged.gene_counts.tsv` | The count matrix this run produced |
+| `results_real/multiqc/star_salmon/multiqc_report.html` | Full QC across all six samples |
+| `results_real/pipeline_info/*.yml` | Exact version of every tool that ran |
+| `reports/report.html`, `reports/timeline.html` | Nextflow's own execution record |
+| `comparison/concordance.csv` | The table above, as data |
+
+The BAMs, indices and `work/` directory are not committed — they are tens of
+GB and fully regenerable from the scripts here.
+
 ## Running it
 
 ```bash
