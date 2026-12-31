@@ -13,10 +13,6 @@ It is the companion to
 where I ran DESeq2 on the authors' published matrix for this same study. That
 project assumed the counts were right. This one checks.
 
-> **Status:** infrastructure, pipeline configuration and the full run recipe
-> are complete and reproducible. The concordance numbers from the six-sample
-> run are added in a follow-up commit once the run finishes.
-
 ## Stack
 
 | | |
